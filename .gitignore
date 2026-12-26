@@ -1,0 +1,27 @@
+# Keep all game inputs, generated games, settings and test output local.
+/gtawin/
+/GTAWIN/
+/gtadata/
+/GTADATA/
+/GTAMUSIC/
+/GTALMUSIC/
+/new-games/
+/new-rebuild/
+/dist/
+/build/
+*.[Ee][Xx][Ee]
+*.[Dd][Ll][Ll]
+*.[Ll][Oo][Gg]
+*.[Ii][Nn][Ii]
+*.[Dd][Aa][Tt]
+*.[Ww][Aa][Vv]
+*.tmp
+*.TMP
+*.o
+*.bin
+*.zip
+!src/renderers.zip
+*.py[cod]
+__pycache__/
+.venv/
+.DS_Store

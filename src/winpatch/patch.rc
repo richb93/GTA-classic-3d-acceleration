@@ -1,0 +1,29 @@
+LANGUAGE 9, 1
+1 ICON "patch.ico"
+
+1 VERSIONINFO
+ FILEVERSION 19,0,0,0
+ PRODUCTVERSION 19,0,0,0
+ FILEFLAGSMASK 0x3f
+ FILEFLAGS 0
+ FILEOS 0x00000004
+ FILETYPE 0x00000001
+ FILESUBTYPE 0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904E4"
+    BEGIN
+      VALUE "FileDescription", "GTA Windows Patcher\0"
+      VALUE "FileVersion", "19.0.0.0\0"
+      VALUE "InternalName", "GTAPATCH\0"
+      VALUE "OriginalFilename", "GTAPATCH.EXE\0"
+      VALUE "ProductName", "GTA Windows Patcher\0"
+      VALUE "ProductVersion", "19.0.0.0\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1252
+  END
+END

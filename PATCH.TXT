@@ -1,0 +1,66 @@
+GTA WINDOWS PATCHER  M19                                  WINDOWS 95/98
+======================================================================
+
+Use the original retail Windows EXEs for the games you own.
+The M19 patcher produces the M18 game builds.
+
+QUICK START
+
+1. Close the games. Extract GTAPATCH.EXE to a folder on the hard disk.
+   The patcher runs by itself. No Python, installer or extra DLLs are
+   needed. Run it inside Windows.
+
+2. Double-click GTAPATCH.EXE. Select an original Windows game EXE in
+   a writable folder. Hold Ctrl to select up to three files together.
+   Alternatively, drag the original EXEs onto the GTAPATCH.EXE icon.
+
+3. The patcher creates each new game beside its original and reports
+   the result. If you used a staging folder, copy only the new files
+   into the installed GTAWIN directory. Run each game from GTAWIN.
+   Keep all installed game files, libraries, profiles and settings.
+
+    Game                 Typical original name           New file
+    GTA                  GRAND THEFT AUTO.EXE            GTA.EXE
+    London 1969          GTA_UK.EXE                      GTAL69.EXE
+    London 1961          GTA_61.EXE                      GTAL61.EXE
+
+The file contents identify the game. Each original must match the
+supported unmodified Windows release. Renamed files work. DOS games,
+other releases, pre-patched EXEs and the generated games are rejected.
+The original installation and its game data are still required.
+
+COMMAND LINE
+
+From a Windows command prompt in the folder with the files, run
+
+    GTAPATCH "GRAND THEFT AUTO.EXE"
+
+or, to process all three,
+
+    GTAPATCH "GRAND THEFT AUTO.EXE" GTA_UK.EXE GTA_61.EXE
+
+Paths can point into different directories. Quote names with spaces.
+If the command is too long for the Windows 95/98 command prompt, use
+the file picker or one file at a time.
+
+    GTAPATCH /quiet GTA_UK.EXE
+    GTAPATCH /?
+
+/quiet must come first and requires one to three paths. It suppresses
+all dialogs. The process exits with 0 on success, 1 if a file failed,
+or 2 on cancellation or a usage or selection error. Each file is
+processed independently. A failure leaves earlier successes in place.
+
+IF A FILE CANNOT BE CREATED
+
+The patcher never overwrites an existing file. If a destination exists,
+move it aside first or use a fresh folder. If your original is already
+named GTA.EXE, copy it to a different name in a fresh folder. Copy files
+from read-only media to a writable folder before patching.
+
+Allow about 4 MB free for all three games. The patcher checks each input
+with SHA-256, writes a new temporary file, flushes it and checks the
+saved bytes before renaming. An existing GTA.TMP, GTAL69.TMP or
+GTAL61.TMP is left alone. If one blocks a run, choose a fresh folder.
+
+See GAME.TXT for installation, renderer selection, controls and music.

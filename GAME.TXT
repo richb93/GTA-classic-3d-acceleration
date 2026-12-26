@@ -1,0 +1,319 @@
+GTA FOR WINDOWS 95/98     M18     DIRECTDRAW / DIRECT3D / GLIDE
+================================================================
+
+INSTALL
+
+Close the games. Back up any files of the same names, your player
+profiles and your INIs. Place your generated game EXEs in the
+installed GTAWIN folder. Leave the DOS EXE in the game root alone.
+Run each new EXE with GTAWIN as its working folder. Update any
+shortcuts to point to the new game files.
+
+Game            Executable          Settings       Optional log
+GTA             GTA.EXE             GTA.INI        GTA.LOG
+London 1969     GTAL69.EXE          GTAL69.INI     GTAL69.LOG
+London 1961     GTAL61.EXE          GTAL61.INI     GTAL61.LOG
+
+Only build the games you have installed. Preserve the game
+and driver DLLs already installed. All settings and log files live beside
+the EXE. If you rename an EXE, the INI and LOG follow its new name.
+
+LOGGING
+
+Logging is off by default. This is the setting for a new INI.
+
+    [General]
+    LogFile=0
+
+For diagnostics close the game, change LogFile to 1 and launch again.
+DirectDraw, Direct3D and Glide all use the same log for that title.
+A new logged run replaces the previous log. Save a copy before the
+next logged launch. Set LogFile back to 0 to stop logging. Disabled
+logging leaves existing logs untouched, including older renderer logs.
+Failure to open a log does not prevent play.
+
+CHOOSING THE RENDERER
+
+Each game checks which drivers are available at startup. If [Video]
+has no Renderer entry or it is empty, the game tries these in order.
+
+    1. 3Dfx        Windows Glide 2 with a detected 3dfx board
+    2. Direct3D    DirectX 6 hardware rendering on a compatible HAL
+    3. DirectDraw  Software drawing with DirectDraw presentation
+
+A detected driver still has to open a 640x480 display, provide a
+usable back buffer and present a frame. The first working option is
+saved for next time. If none works, the game closes with an error.
+There is no MGL path.
+
+In Options, move to Renderer below Transparency Effects. Use Left
+or Right to cycle through the three choices. Enter saves and applies
+the change as soon as the menu has finished drawing. Esc cancels.
+You can see unavailable choices but cannot activate them. Saving on
+one of these leaves the previous selection alone. Switching may
+briefly blank the display as the cards hand over.
+
+If the new display fails to open, the game tries to restore the
+previous one and keeps the saved choice. The rejected renderer is
+marked (Unavailable) for this run. A restart checks the drivers again.
+If the saved renderer is unavailable at startup, the game tries
+DirectDraw for the session and retains the original INI value. If
+DirectDraw also fails it tries any remaining available hardware.
+A saved but unavailable choice appears with (Unavailable) in Options.
+To make the temporary fallback permanent, choose it and press Enter.
+
+You can still set Renderer manually while the game is closed. Example
+for a Voodoo under Windows 95/98
+
+    [Video]
+    Renderer=Glide
+
+The three INI values are Glide, Direct3D and DirectDraw. Short forms
+3dfx, D3D and DD also work. Letter case is ignored. An unrecognised
+value displays an error. Read-only settings allow play but cannot
+save changes. To see the display in use, enable logging and look for
+the last "Display confirmed" line.
+
+REQUIREMENTS
+
+Keep the original Windows game files, sound and video libraries,
+DirectPlay and game data. The ZIP contains no drivers, codecs, game
+data or music. Leave modern wrappers and replacement WINMM.DLL files
+out of GTAWIN. Use the proper Windows drivers for your card.
+
+DirectDraw and Direct3D use DirectX 6 interfaces. Install DirectX 6
+or newer for these paths. The driver must support exclusive 640x480
+16-bit RGB565 or RGB555. Both prefer two display pages. At 640x480
+these take at least 1,228,800 bytes before alignment and textures.
+
+If the driver reports insufficient video RAM for a flipping pair,
+DirectDraw tries one visible page. That can help with a 1 MB card.
+It needs a lockable primary surface and may show tearing. Gameplay
+still draws into a 16-bit system RAM image at the chosen resolution.
+
+Direct3D also requires a 3D HAL with perspective-correct textures,
+alpha testing, 128x128 textures and A1R5G5B5 or A4R4G4B4. Some older
+drivers may lack one of these. The game uses bilinear filtering when
+the driver advertises it. The Glide choice needs the Windows 32-bit
+Glide 2 driver and a compatible 3dfx board. The startup check releases
+the driver after the board query. Only the chosen renderer opens an
+exclusive display. The DirectX renderers work without a 3dfx card.
+
+DIRECTDRAW PERFORMANCE
+
+When using DirectDraw on a slower Pentium, start with FrameRate=Original
+and Width=640 under [Video]. Leave DirectHUD at its default of 1. Try
+512x384 during gameplay if there is still too much slowdown.
+
+At Original timing and in multiplayer, M18 can use the game's own
+fixed-point routines for walls, roofs, slopes and sprites. This path
+reads the original indexed artwork without first converting every
+tile to a new texture. With LogFile=1, look for the following line
+when starting DirectDraw gameplay at Original timing.
+
+    Original Windows software rasteriser.
+
+The interpolated F8 modes, DirectHUD=0 and artwork outside the original
+routines' limits use the improved perspective renderer. Wall patterns
+and pixel edges can change slightly when switching. This is a visual
+difference. Game updates keep the native timing. A software texture
+cache is allocated only on first use. It holds 108 64x64 textures plus
+smaller and larger images in 1 MiB, or 44 in a 512 KiB fallback.
+
+Use your existing installation and both expansion data sets. Both
+London games need GTADATA\UK and its AUDIO subfolder. Keep the original
+GTADATA folder too. Leave third-party wrappers and replacement
+WINMM.DLL files out of GTAWIN.
+
+PROFILES AND DATA
+
+Each build uses the player files of its own original game. Do not copy
+saves from one title to another. The formats differ.
+
+    GTA           GTADATA\PLAYER_A.DAT        1009 bytes
+    London 1969   GTADATA\UK\PLAYER_A.DAT      767 bytes
+    London 1961   GTADATA\UK\PLAYER_E.DAT      404 bytes
+
+London 1969 uses MISSUK.INI, UK.CMP and STYLE001.G24. London 1961
+uses MISSUKE.INI, UKE.CMP, MC.CMP and STY001.G24. The London EXEs
+retain their own campaign, vehicles and network commands. The GTA
+build retains its original Windows icon. The supported London EXEs
+have no embedded icon.
+
+MUSIC
+
+The game checks for these files once at startup.
+
+    GTA          C:\GTA\GTAMUSIC\Track02.wav  through Track11.wav
+    Both London  C:\GTA\GTALMUSIC\Track02.wav through Track16.wav
+
+Use all ten GTA files or all fifteen London files. Both expansions
+share the London folder. An incomplete set selects CD for the entire
+session. There is no Music Source option. Old HardDisk keys are
+ignored. To use CD temporarily, rename the folder and relaunch.
+Enable logging to check the selected source or first failure.
+
+Other installation roots work too. The music folders sit beside
+GTAWIN and GTADATA. Preserve Windows long filenames for GTALMUSIC.
+Track01 is the data track. Leave London voice files in their original
+AUDIO directory. Renaming an OGG file to WAV does not convert it.
+
+Use 44.1 kHz stereo signed 16-bit PCM WAV, or IMA ADPCM WAV with the
+Windows IMA ACM codec installed. Miles mixes the music with the effects.
+WAV header checks do not decode the audio. A missing codec or playback
+error can leave a track silent. The game never changes source while
+running. Without a complete set or a playable CD, music stays silent.
+
+London requests Track03 for ordinary menu visits. GTA uses Track03
+on its first visit and Track02 after closing that session. All three
+games can start without a music CD. CD playback remains available.
+
+On slower PCs you can request lighter 22050 Hz, 8-bit gameplay output
+for WAVs by adding the following setting to the game's INI. The
+default is 44100 Hz, 16-bit with a retry at the lower setting.
+
+    [Music]
+    CDQuality=0
+
+VERTICAL SYNC
+
+Press Shift+F11 during gameplay. Either Shift key works. The game
+shows VSync On or Off on the HUD and saves the change immediately.
+Pressing F11 alone opens the resolution picker. F10 still repeats
+the last message.
+
+In Options, move to VSync below Renderer and use Left or Right to
+toggle it. Enter saves both settings. Esc cancels both changes.
+VSync applies to gameplay. Menus and intro playback keep their own
+synchronised presentation.
+
+A missing VSync key means Off. After you change it, the game writes
+VSync=1 for On or VSync=0 for Off under [Video] in that game's INI.
+The choice stays in effect across F8 frame rates, F11 resolutions,
+renderer changes and new missions. It is local in network games.
+If the game cannot save the INI, you can still change VSync for the
+current session.
+
+VSync On requests presentation at vertical blank to reduce tearing.
+This can limit the visible frame rate even with F8 set to Uncapped.
+VSync Off requests an immediate swap. Some drivers enforce vertical
+sync. If a DirectX driver rejects immediate flips, the game retries
+with an ordinary flip. Glide uses the Windows driver swap interval.
+
+On a low-memory DirectDraw card that can fit only one display page,
+VSync On waits for vertical blank before copying if the driver allows
+it. A slow copy can still tear. VSync Off skips that wait.
+
+DISPLAY AND TIMING
+
+F11 during gameplay opens the resolution selector. Use Up or Down and
+Enter to apply. Esc or F11 cancels. The first successful gameplay swap
+saves the choice. Unsupported modes can revert to the previous display
+mode or 640x480. Menus and intros stay at 640x480. The supported
+gameplay choices are drawn from the following list.
+
+    512x384    640x480 (default)    800x600    1024x768 (experimental)
+
+In single player, F8 cycles Original, 30 FPS, 60 FPS and Uncapped.
+The choice is saved immediately beside the EXE and restored on later
+missions and launches. Valid FrameRate values are Original, 30, 60
+and Uncapped. A missing or invalid value selects Original. If writing
+fails the setting lasts for the current session. For example, a game
+set to 640x480 at 60 FPS will use these entries.
+
+    [Video]
+    Renderer=DirectDraw
+    Width=640
+    FrameRate=60
+    VSync=0
+
+Original runs at about 23.33 updates per second. The other modes
+interpolate scenery and actors while leaving game updates on the
+original timer. Multiplayer keeps its native timing and leaves the
+single-player preference alone.
+
+F11 shows the selected driver's modes. An advertised DirectX mode
+may still lack memory for two buffers or textures. A failed change
+attempts to restore the previous mode. The menus use 640x480, and
+a 320x200 movie plays at 640x400 centred with black bars. Menu
+animations target 25 redraws per second. Higher gameplay frame rates
+need more CPU and graphics work. Interpolation can add up to one
+game update of visual delay.
+
+FPS COUNTER
+
+Use a separate player profile. Enter the appropriate name in lowercase
+and press Enter. Start a level and press C to show the debug display.
+
+    GTA              porkcharsui
+    London 1969      pieandmash
+    London 1961      pieandmash
+
+The FPS line appears below the existing stats. Allow about a second
+for FPS --.- to become a number. Press C again to hide it. There is
+no new key or INI setting. The counter only runs during gameplay.
+
+The counter measures submitted gameplay frames, including interpolation.
+Actual visible refresh depends on the monitor and the driver's flip
+behaviour. Some DirectX drivers require vertical sync.
+
+DIRECTPLAY AND WINDOWS DIALOGS
+
+When joining or hosting, the desktop can be visible while DirectPlay
+works, even if the selected provider has no questions. Windows handles
+the TCP/IP address prompt. When the provider returns, the game restores
+the 640x480 menu. Cancelling can lead to an empty session list.
+Use Esc to go back. DirectPlay still controls the search timeout.
+
+Alt+Tab should release the display and minimise the game. Switch
+back to restore the game. To diagnose a problem, enable logging,
+reproduce it, and save the matching game log from GTAWIN.
+
+If startup fails before logging, check the INI path, renderer name,
+installed driver and DirectX version.
+
+CD AND WAV PLAYBACK CHECKS
+
+1. Eject the disc and start a GTA mission. A complete GTAMUSIC set
+   should play normally. Without those files, check that you can
+   still play with sound effects and no music.
+2. To test CD music, close the game, temporarily rename GTAMUSIC,
+   insert the audio disc and relaunch. Restore the directory name
+   after closing the game.
+
+VSYNC CHECKS IN 86BOX
+
+1. Start a mission. Press Shift+F11. Check the HUD message appears
+   without the resolution picker. Hold the keys to check it toggles
+   only once. Then press F11 and check the picker opens.
+2. Return to Options. Change VSync and press Esc. Check your previous
+   choice is still selected. Repeat with Enter, then quit and relaunch.
+3. Test with F8 set to Uncapped on each renderer. Compare scrolling
+   with VSync On and Off. For a network game check that only the
+   player pressing Shift+F11 changes their setting.
+
+RENDERER CHECKS IN 86BOX
+
+1. On a Voodoo machine, remove only Renderer from the INI. Launch
+   and check for 3Dfx in Options and Renderer=Glide in the INI.
+2. Try a machine without Glide but with a capable Direct3D HAL.
+   Then try one with only DirectDraw. Remove Renderer for each run.
+3. On a machine with several working drivers, change the Renderer
+   row, press Esc and check the old setting. Repeat with Enter.
+   Start a mission, check F11, Alt+Tab and return to the menu.
+4. With Renderer=Glide saved, launch on a machine without Glide.
+   Check DirectDraw runs and the original INI value remains intact.
+
+ADDITIONAL CHECKS IN 86BOX
+
+1. Choose Join Network and Internet TCP/IP. Check for the Windows
+   address prompt. Cancel and check that you can use the menu again.
+2. Repeat with a host on the same network running the same game.
+   Enter the host address. Check the session list, join and play.
+   Then test hosting. Check the keyboard after each desktop switch.
+3. In single player, press F8 for 60 FPS. Exit and relaunch. Check
+   FrameRate=60 and verify that the next F8 selects Uncapped. Check
+   that each of the other games retains its own preference.
+4. Try F11 at a supported resolution, then return to the menu. Check
+   the menu is 640x480 and the gameplay resolution has been retained.
+   Test WAV music and sound effects in a mission.

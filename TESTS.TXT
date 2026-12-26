@@ -1,0 +1,152 @@
+M19 PATCHER VERIFICATION
+========================
+
+The games match M18 byte for byte. All three original Windows files
+were checked by SHA-256. The earlier pre-patched GTA was rejected.
+
+The compiled 32-bit GTAPATCH.EXE ran under Unicorn with simulated Win32
+file, memory, command-line and dialog calls. All 27 cases passed. They
+included a quoted drag-and-drop command line, single and multiple file
+selection, relative paths, /quiet, cancellation, damaged input and
+pre-existing files. Memory, read, write, flush, seek, verification and
+rename failures were simulated. Existing files remained intact.
+
+The program targets the i486 instruction set and Windows GUI subsystem
+4.0. Its imports are confined to KERNEL32, USER32 and COMDLG32.
+The tests do not run the real Windows shell, common dialog or disk
+drivers. Windows 95/98 operation still needs a live check.
+
+The Python patcher passed all seven game subsets and eight refusal
+cases. The recompilation from source also matched the release hashes.
+
+M18 GAME TEST RECORD
+====================
+
+The game results below refer to the unchanged M18 executables.
+Both London EXEs are identical to M17. GTA restores the seven original
+code bytes and sets the game's own flag for skipping the CD check.
+
+- The original GTA menu logic was executed in Unicorn with no audio
+  available and with simulated durations of 0, 58, 59 and 60 minutes.
+  Both the preferred address and a 16 MiB relocation used the native
+  success path in all five cases. Audio availability was unchanged.
+- The M12 comparison checks the expected retail restorations, disc
+  switch, software raster loops, adjacent padding and Options bounds.
+  Native imports and 50 or 53 game hook addresses are preserved.
+
+Renderer and settings tests
+===========================
+
+The following record includes the M17 benchmarks and isolated probes.
+The renderer objects and settings code are unchanged in M18.
+
+Startup and switching
+---------------------
+
+- 90 simulated driver setups across the three games cover automatic
+  order, existing settings, missing or partial installs, add-in boards,
+  inadequate HAL capabilities, rejected opens and first-frame failures.
+- Each game switched through all six directions on one native window.
+  The tests checked RGB555/565 menu pixels, keyboard navigation, F11
+  names and linked records, retained 1024 width on a Voodoo1, settings,
+  resource release, driver ownership and read-only preferences.
+- Eight failed switch cases per title cover rollback, bad back-buffer
+  mappings, lost flips, missing texture formats and failed hardware
+  opens. Saving an unavailable candidate leaves the old choice intact.
+- Gameplay checks after switching include textured draws, HUD access,
+  focus loss, restoration and a return to the front end for each path.
+- 15 menu cases exercise the stock Options dispatcher with the supplied
+  fonts. They check all seven rows, both wrap directions, Music
+  Mode and Transparency Effects, the animated key, unavailable labels,
+  Cancel, Save and a deferred switch after a lost last Options frame.
+
+Gameplay VSync
+--------------
+
+- Shift+F11 uses the local Win32 input queue. Tests exercise both Shift
+  keys, key repeat, release order, HUD updates and saved preferences.
+  F11 still opens the native resolution picker. F10 retains replay.
+- 30 INI cases check the default, invalid text, empty values and both
+  explicit values. Nine simulated two-player cases check that remote
+  commands cannot change local VSync. A read-only INI still allows
+  the setting to change for the current session.
+- Driver tests inspect the actual Glide swap argument and DirectDraw
+  flip flags for original and interpolated frames. They include all
+  four F8 settings, the menu and intro, a live renderer switch and
+  focus restoration. Separate cases exercise rejected immediate flips,
+  single-page vertical blank waits, unavailable waits and surface loss.
+- The native Options tests also run with generated glyphs. With the
+  supplied fonts they check all 13 key frames against the footer.
+
+Settings and logs
+-----------------
+
+Each title derives both filenames from the actual module path. All
+three titles were checked with ordinary and renamed executables.
+
+- 150 startup scenarios include missing and legacy INIs, an existing
+  new file, read-only storage, log values, renderer aliases
+  and invalid names, long paths and relocation.
+- 108 DirectDraw and Direct3D logging cases cover disabled and enabled
+  logging, preserved old logs, inaccessible paths, logging failures,
+  migration and unrelated settings. Only the exact value 1 enables
+  output. A new INI takes precedence over the legacy settings.
+- 168 Glide cases include the new settings, opt-in log creation, an
+  unchanged existing log when off, startup, drawing, missing drivers,
+  all missing exports, board status, texture allocation failures,
+  invalid framebuffer mappings and shutdown. An 800x600 draw checks
+  triangle coordinates, ARGB1555 upload reuse and direct HUD output.
+
+DirectDraw comparison with M13
+------------------------------
+
+The figures count guest x86 instructions inside the draw calls.
+These are measurements of the compiled x86 code with synthetic game
+inputs in Unicorn 2.1.4. They do not predict frames per second.
+The three games gave the same results for these inputs. The native
+DirectDraw scene counts matched those recorded for M15.
+
+Original timing, 640x480                 M13          M17     Change
+Mixed scene, first draw           7,237,446    3,103,392     -57.1%
+Mixed scene, repeat draw          3,653,086    3,103,392     -15.0%
+45 draws reusing 8 tiles, repeat    529,200      464,715     -12.2%
+45 unique tiles, repeat           5,560,335      464,715     -91.6%
+
+The mixed scene submits 120 ground draws, 30 walls, 30 roofs and
+24 masked sprites. Its hot loops used 142,980 x87 instructions in
+M13 and zero in the M17 native path. Interior colours were checked.
+The 45-unique-tile test deliberately exceeds the previous 44-slot
+cache by one, showing the cost of repeatedly replacing entries.
+It is a stress case. Simulation, scene generation, screen clears,
+HUD and presentation are excluded from all four measurements.
+
+Separate tests of the software interpolation path found 37.6% fewer
+instructions over 28 draws with matching pixels. The isolated RGB555
+presentation converter used 45.3% fewer instructions at 640x480 on
+a tightly packed surface. The RGB565 display still uses a direct copy.
+These tests measure separate operations. Do not add the percentages.
+
+Correctness checks
+------------------
+
+- 15 DirectX integration cases include DirectDraw and Direct3D, F11,
+  F8, 565/555, intro, menus, texture formats, transparency, HUD,
+  focus, DirectPlay prompts, lost flip, failed modes and shutdown.
+- Six native DirectDraw tests cover all five original drawing entry
+  points across four resolutions, both output formats, slope drawing,
+  clipped corners, masks, translucent sprites, guard words and release
+  of the row pointers. The source keeps all 1,526 raster relocations.
+- The isolated display probe covers 240 simulated driver cases,
+  including one-page mode, plus all 65,536 RGB565 words, conversion,
+  pitch, guard bytes and invalid mappings.
+- The software raster probe covers 5,075 draws and 3,897,600 pixels.
+  At 6,632 samples within 0.0001 texel of a boundary, either adjacent
+  texel was accepted. Guard and x87 control word checks passed.
+
+Limitations
+-----------
+
+The tests simulate Win32, DirectX and Glide calls and inspect software
+pixels and submitted hardware commands. They do not run Windows 95/98,
+render on a hardware HAL or Voodoo, measure RAM or frame rate, play a
+mission, play actual audio or make a live network connection.

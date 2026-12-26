@@ -1,0 +1,8 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.TXT text eol=crlf
+RUNTIME.SHA text eol=crlf
+*.ico binary
+*.zip binary

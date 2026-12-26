@@ -1,0 +1,33 @@
+GTA CLASSIC 3D ACCELERATION                             PYTHON PATCHER M19
+=========================================================================
+
+Use Python 3.10 or later on a modern computer. This kit produces the
+same M18 games as the native Windows 95/98 patcher. It contains no game
+EXEs, game data or music. You need the original retail Windows files.
+
+Extract this ZIP completely. In a terminal in the extracted folder,
+provide paths to one, two or three original EXEs in any order, followed
+by a NEW directory for the patched games.
+
+    python3 -B src/make_games.py "GRAND THEFT AUTO.EXE" new-games
+
+    python3 -B src/make_games.py "GRAND THEFT AUTO.EXE" GTA_UK.EXE GTA_61.EXE new-games
+
+On Windows you can use py -3 in place of python3. Keep quotes around
+paths with spaces. No compiler or additional Python modules are needed.
+
+The patcher identifies the files by SHA-256, keeps all inputs intact
+and checks each result against RUNTIME.SHA. DOS releases, modified
+files and other Windows revisions will be rejected.
+
+    Game                 Typical original name        New file
+    GTA                  GRAND THEFT AUTO.EXE         GTA.EXE
+    London 1969          GTA_UK.EXE                   GTAL69.EXE
+    London 1961          GTA_61.EXE                   GTAL61.EXE
+
+Back up existing files of the same names. Copy the generated EXEs to
+your installed GTAWIN folder. Keep all original game libraries, game
+data and profiles. See GAME.TXT for requirements and controls.
+
+For other releases, source code, supported inputs and issue reports,
+visit https://github.com/richb93/GTA-classic-3d-acceleration

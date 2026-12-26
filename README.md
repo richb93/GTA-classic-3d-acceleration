@@ -2,6 +2,8 @@
 
 Play the original **Grand Theft Auto**, **GTA London 1969** and **GTA London 1961** on Windows 95/98 with **3dfx Glide, Direct3D or DirectDraw**. Keep the Windows games' DirectPlay networking, choose a smoother frame rate and play your own CD tracks from the hard disk.
 
+The point of this project is to modify the original executables so they work well on period correct PCs - whilst DirectDraw acceleration is not expected to be any faster than the original MGL renderer in Windows, however on a P120 with 16MB RAM and a Voodoo1 4MB, the game runs much faster than the original code and can even reach 60fps.
+
 [**Download the Windows 95/98 patcher**](https://github.com/richb93/GTA-classic-3d-acceleration/releases/download/M19/GTAPATCH.ZIP) · [**Download the Python patcher**](https://github.com/richb93/GTA-classic-3d-acceleration/releases/download/M19/GTA-Python-M19.zip) · [Release notes and checksums](https://github.com/richb93/GTA-classic-3d-acceleration/releases/latest)
 
 You need an installed copy of each game you want to patch and its [supported retail Windows executable](BUILD.md#supported-executables). Both patchers leave your originals intact and create the same new EXEs. No game files, drivers or music are included.

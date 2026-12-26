@@ -17,8 +17,8 @@ def dos(path):
     return (ROOT / path).read_text(encoding='ascii').replace('\n', '\r\n').encode('ascii')
 
 
-def checksums(files):
-    return ''.join(f'{sha256(v).hexdigest()}  {k}\r\n'
+def checksums(files, newline="\r\n"):
+    return ''.join(f'{sha256(v).hexdigest()}  {k}{newline}'
                    for k, v in sorted(files.items())).encode('ascii')
 
 
@@ -56,7 +56,7 @@ def main():
     archive(native_path, native)
     archive(python_path, python)
     (args.output / 'SHA256SUMS.txt').write_bytes(checksums(
-        {p.name: p.read_bytes() for p in [native_path, python_path]}))
+        {p.name: p.read_bytes() for p in [native_path, python_path]}, newline='\n'))
 
 
 if __name__ == '__main__':
